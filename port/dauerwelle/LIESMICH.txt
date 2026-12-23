@@ -1,0 +1,64 @@
+Dauerwelle – Musikplayer mit Wellenform
+=====================================
+
+Spielt WAV, AIFF, FLAC, MP3 und OGG aus dem Ordner "music" (neben den Spielen).
+Die Musik wird beim Abspielen direkt von der Karte gelesen. Deshalb gehen
+auch sehr lange Dateien (bei WAV bis 4 GB, das sind gut 6 Stunden).
+
+Beim ersten Öffnen einer Datei wird die Wellenform einmal berechnet und in
+"data/wave" gespeichert. Danach erscheint sie sofort. Auf Wunsch rechnet
+Dauerwelle die Wellenformen eines Ordners schon vorab im Hintergrund.
+
+Tasten
+------
+Liste:   ▲▼ auswählen · A abspielen · ◀ zurück · START zum Player
+         SELECT: Einstellungen
+Player:  A Play/Pause · ◀▶ 10 s · L2/R2 10 min · ▲▼ Zoom
+         L1/R1: voriger/nächster Titel der Trackliste bzw. Lesezeichen,
+                sonst 1 Minute
+         linker Stick: stufenlos spulen · START zur Liste
+         SELECT: Menü (Lesezeichen, Schleife, Einstellungen, Beenden)
+Überall: SELECT + START beendet
+
+Ist der Bildschirm beim Abspielen ausgegangen, weckt ihn der nächste
+Tastendruck nur auf – die Musik läuft einfach weiter.
+
+Trackliste (CUE)
+----------------
+Liegt neben einem Mix eine .cue-Datei mit gleichem Namen (z. B. "Mix.wav"
+und "Mix.cue"), zeigt Dauerwelle oben den gerade laufenden Titel, markiert
+die Titelanfänge gelb in der Wellenform, und L1/R1 springen von Titel zu
+Titel.
+
+Lesezeichen und Schleife
+------------------------
+SELECT → "Lesezeichen setzen" markiert die Stelle grün. An derselben Stelle
+noch einmal: Lesezeichen entfernen.
+SELECT → "Schleife: Anfang hier setzen", später an der gewünschten Stelle
+SELECT → "Schleife: Ende hier setzen". Der Abschnitt wiederholt sich dann
+lückenlos, bis "Schleife beenden" gewählt oder weit weggesprungen wird.
+
+Einstellungen (SELECT)
+----------------------
+Bildschirm aus beim Abspielen: nie / nach 30 s / 1 min / 5 min (Standard: 5 min)
+Am Ende eines Titels: anhalten / nächster Titel / Ordner wiederholen /
+                      Titel wiederholen
+Beim Start weiterhören: öffnet den zuletzt gehörten Titel an der Stelle
+Autostart beim Einschalten: Dauerwelle startet direkt nach dem Einschalten
+                  der Konsole (Standard: an). Nach dem Beenden kommt das
+                  normale Konsolenmenü. Braucht eine Zeile im Startskript der
+                  Konsole, die autostart.sh aufruft.
+Wellenformen vorab berechnen: kostet etwas Akku, dafür ist alles sofort da
+Farbige Wellenform: Bass rot, Mitten grün, Höhen blau
+Uhrzeit anzeigen: ohne Internet geht die Uhr des Geräts oft falsch – dann
+                  wird sie gar nicht angezeigt
+
+Gespeichert wird alles in "data": einstellungen.txt, positions.txt
+(gemerkte Stellen), lesezeichen.txt und die Wellenformen in "wave".
+
+Probleme? Die Datei log.txt in diesem Ordner hilft bei der Fehlersuche.
+
+Schrift: Noto Sans (SIL Open Font License, siehe LICENSE.NotoSans.txt).
+Audio: dr_wav, dr_mp3, dr_flac (David Reid, gemeinfrei / MIT-0),
+       stb_vorbis (Sean Barrett, gemeinfrei / MIT).
+Text: stb_truetype (Sean Barrett, gemeinfrei / MIT).

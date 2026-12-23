@@ -1,0 +1,9 @@
+# Erzeugtes
+/build/
+/dist/
+/cross/
+# Testmusik (teils urheberrechtlich geschützt) bleibt lokal
+/testmusic/
+# alte lokale Screenshots
+/*.png
+__pycache__/

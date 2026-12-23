@@ -1,0 +1,26 @@
+{
+ "version": 3,
+ "name": "dauerwelle.zip",
+ "items": [
+  "dauerwelle.sh",
+  "dauerwelle"
+ ],
+ "attr": {
+  "title": "Dauerwelle",
+  "porter": [
+   "local"
+  ],
+  "desc": "Einfacher Musikplayer mit Wellenform, gemacht für lange WAV-Dateien (DJ-Mixe, Aufnahmen). Spielt WAV, AIFF, FLAC, MP3 und OGG direkt von der Karte, merkt sich die Stelle je Datei, zeigt Tracklisten (CUE), Lesezeichen und A-B-Schleifen.",
+  "genres": [
+   "other"
+  ],
+  "rtr": true,
+  "exp": true,
+  "runtime": null,
+  "reqs": [],
+  "arch": [
+   "aarch64"
+  ],
+  "inst": "Musik in den Ordner roms/music legen, dann Dauerwelle starten. A: Play/Pause, Steuerkreuz links/rechts: 10 s, L1/R1: Titel bzw. 1 Minute, SELECT: Menü und Einstellungen, START: Liste, SELECT+START: Beenden."
+ }
+}
