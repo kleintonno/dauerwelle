@@ -12,11 +12,13 @@ all: native aarch64
 # Testversion für den Rechner (gleicher Code, Tastatur statt Gamepad)
 native: build/dauerwelle.x86_64
 build/dauerwelle.x86_64: $(SRC) third_party/*.h
+	@mkdir -p build
 	gcc $(CFLAGS) $$(sdl2-config --cflags) $(SRC) -o $@ $$(sdl2-config --libs) -lm -pthread
 
 # Gerätefassung: aarch64, gegen SDL 2.0.10 gelinkt (ältestes SDL auf den Geräten)
 aarch64: build/dauerwelle.aarch64
 build/dauerwelle.aarch64: $(SRC) third_party/*.h
+	@mkdir -p build
 	$(ZCC) $(CFLAGS) -mcpu=cortex_a35 -pthread -I$(SDLROOT)/include/SDL2 -D_REENTRANT $(SRC) -o $@ \
 	  -L$(SDLROOT)/lib/aarch64-linux-gnu -lSDL2 -lm -Wl,--allow-shlib-undefined -s
 
